@@ -1,0 +1,122 @@
+/* COMPONENTS: первый экран главной страницы (блоки hero и mini-chain) */
+
+.hero {
+  padding-block: var(--space-7) var(--space-8);
+  background: var(--hero-gradient);
+}
+
+.hero__inner {
+  display: grid;
+  align-items: center;
+  gap: var(--space-7);
+}
+
+@media (min-width: 900px) {
+  .hero__inner {
+    grid-template-columns: 1.15fr 1fr;
+  }
+}
+
+.hero__badge {
+  display: inline-block;
+  padding: 0.25rem 0.85rem;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-accent);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+}
+
+.hero__title {
+  margin-top: var(--space-4);
+}
+
+.hero__title-accent {
+  color: var(--color-primary);
+}
+
+.hero__text {
+  max-width: 56ch;
+  margin-top: var(--space-4);
+  font-size: var(--fs-lg);
+  color: var(--color-muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+/* Иллюстрация: три связанных блока, подсвечиваются по очереди */
+.mini-chain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+.mini-chain__block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 78%;
+  padding: var(--space-4) var(--space-5);
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  animation: mini-chain-glow 4.5s infinite;
+}
+
+.mini-chain__block:nth-child(2) {
+  align-self: center;
+  animation-delay: 1.5s;
+}
+
+.mini-chain__block:nth-child(3) {
+  align-self: flex-end;
+  animation-delay: 3s;
+}
+
+/* Соединительная линия между блоками */
+.mini-chain__block:not(:last-child)::after {
+  position: absolute;
+  bottom: calc(-1 * var(--space-5) - 2px);
+  left: 50%;
+  width: 2px;
+  height: var(--space-5);
+  content: "";
+  background-color: var(--color-primary);
+}
+
+.mini-chain__label {
+  font-weight: 700;
+}
+
+.mini-chain__hash {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--color-accent);
+}
+
+@keyframes mini-chain-glow {
+  0%,
+  100% {
+    border-color: var(--color-border);
+  }
+
+  15% {
+    border-color: var(--color-primary);
+    transform: translateY(-3px);
+  }
+
+  30% {
+    border-color: var(--color-border);
+    transform: none;
+  }
+}

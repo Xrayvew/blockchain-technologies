@@ -1,0 +1,203 @@
+/* COMPONENTS: страница обратной связи (feedback), форма (form), список обращений (messages) */
+
+.feedback {
+  display: grid;
+  align-items: start;
+  gap: var(--space-6);
+}
+
+@media (min-width: 900px) {
+  .feedback {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}
+
+.feedback__aside > * + * {
+  margin-top: var(--space-6);
+}
+
+.feedback__title {
+  margin-bottom: var(--space-4);
+  font-size: var(--fs-xl);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.form__row {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 600px) {
+  .form__row--2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.form__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.form__label,
+.form__legend {
+  font-weight: 600;
+}
+
+.form__legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+}
+
+.form__required {
+  color: var(--color-danger);
+}
+
+.form__input,
+.form__select,
+.form__textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.6rem 0.85rem;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form__textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.form__input:focus,
+.form__select:focus,
+.form__textarea:focus {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 25%, transparent);
+}
+
+.form__input--invalid,
+.form__input--invalid:focus {
+  border-color: var(--color-danger);
+}
+
+.form__hint {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+}
+
+.form__error {
+  min-height: 1.3em;
+  font-size: var(--fs-sm);
+  color: var(--color-danger);
+}
+
+.form__fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.form__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+}
+
+.form__choice {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  cursor: pointer;
+}
+
+.form__check {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 0.2rem;
+  accent-color: var(--color-primary);
+}
+
+.form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.form__success {
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-success-bg);
+  border-left: 4px solid var(--color-success);
+  border-radius: var(--radius-sm);
+}
+
+.form__success--error {
+  background-color: transparent;
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+/* Список сохранённых обращений */
+.messages__list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.messages__item {
+  padding: var(--space-4);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.messages__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.messages__topic {
+  font-weight: 700;
+}
+
+.messages__meta {
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+}
+
+.messages__text {
+  margin-top: var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+.messages__delete {
+  flex: none;
+  padding: 0.2rem 0.6rem;
+  font-size: var(--fs-sm);
+  color: var(--color-danger);
+  background: none;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
+
+.messages__empty {
+  color: var(--color-muted);
+}

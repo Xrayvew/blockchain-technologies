@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Путь транзакции, строение блока, интерактивная модель цепочки с майнингом, сравнение Proof of Work и Proof of Stake, типы блокчейнов.">
+  <title>Как работает блокчейн — Блокчейн-технологии</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+  <!-- Тема применяется до отрисовки страницы, чтобы не было мигания -->
+  <script src="js/theme-init.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="basics">
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="header">
+    <div class="o-container header__inner">
+      <a class="logo" href="index.html" aria-label="Блокчейн-технологии — на главную">
+        <svg class="logo__icon" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="11.5" width="11" height="11" rx="2.5"/><rect x="20.5" y="11.5" width="11" height="11" rx="2.5"/><path d="M13.5 17h7"/><path d="M8 5.5v6M26 22.5v6"/></svg>
+        <span class="logo__text">Блокчейн<span class="logo__accent">Тех</span></span>
+      </a>
+
+      <nav class="nav" id="main-nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li class="nav__item"><a class="nav__link" href="index.html">Главная</a></li>
+          <li class="nav__item"><a class="nav__link nav__link--active" href="basics.html" aria-current="page">Основы</a></li>
+          <li class="nav__item"><a class="nav__link" href="applications.html">Применение</a></li>
+          <li class="nav__item"><a class="nav__link" href="history.html">История</a></li>
+          <li class="nav__item"><a class="nav__link" href="glossary.html">Словарь</a></li>
+          <li class="nav__item"><a class="nav__link" href="quiz.html">Тест</a></li>
+          <li class="nav__item"><a class="nav__link" href="feedback.html">Связь</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" aria-label="Включить тёмную тему" aria-pressed="false">
+        <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+
+      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+      </button>
+    </div>
+  </header>
+
+<main id="main">
+    <section class="page-header">
+      <div class="o-container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <ol class="breadcrumbs__list">
+            <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Главная</a></li>
+            <li class="breadcrumbs__item" aria-current="page">Основы</li>
+          </ol>
+        </nav>
+        <h1 class="page-header__title">Как работает блокчейн</h1>
+        <p class="page-header__lead">От транзакции до нового блока: разбираем устройство цепочки по шагам, а затем проверяем всё на интерактивной модели.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="steps-title">
+      <div class="o-container">
+        <header class="section__header">
+          <p class="section__eyebrow">Шаг за шагом</p>
+          <h2 class="section__title" id="steps-title">Путь записи в блокчейн</h2>
+        </header>
+        <ol class="steps">
+          <li class="steps__item">
+            <h3 class="steps__title">Создание транзакции</h3>
+            <p class="steps__text">Пользователь формирует запись — например, перевод монет — и подписывает её своим <a href="glossary.html#private-key">закрытым ключом</a>.</p>
+          </li>
+          <li class="steps__item">
+            <h3 class="steps__title">Рассылка по сети</h3>
+            <p class="steps__text">Транзакция передаётся соседним <a href="glossary.html#node">узлам</a>. Они проверяют подпись и пересылают запись дальше, пока о ней не узнает вся сеть.</p>
+          </li>
+          <li class="steps__item">
+            <h3 class="steps__title">Сборка блока</h3>
+            <p class="steps__text">Создатель блока — майнер или валидатор — собирает проверенные транзакции в блок и записывает в него хеш предыдущего блока.</p>
+          </li>
+          <li class="steps__item">
+            <h3 class="steps__title">Консенсус и добавление</h3>
+            <p class="steps__text">Сеть по общим правилам проверяет блок. Если он корректен, каждый узел добавляет его в свою копию цепочки.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="anatomy-title">
+      <div class="o-container anatomy">
+        <div class="text">
+          <p class="section__eyebrow">Строение</p>
+          <h2 id="anatomy-title">Из чего состоит блок</h2>
+          <p>Блок — это «страница» общего реестра. Кроме самих данных в нём хранятся служебные поля, которые и связывают блоки в цепочку.</p>
+          <p><a href="glossary.html#hash-function">Хеш-функция</a> SHA-256 превращает любые данные в строку из 64 шестнадцатеричных символов. Изменение даже одного символа в данных полностью меняет хеш, а восстановить данные по хешу практически невозможно.</p>
+          <p>Поэтому хеш работает как «отпечаток» блока: следующий блок хранит отпечаток предыдущего, и подменить старую запись незаметно не получится.</p>
+          <p>Поле <a href="glossary.html#nonce">nonce</a> нужно для <a href="glossary.html#mining">майнинга</a>: его перебирают, пока хеш блока не начнётся с заданного количества нулей.</p>
+        </div>
+        <figure class="anatomy__figure">
+          <dl class="anatomy__block">
+            <div class="anatomy__row"><dt class="anatomy__key">Номер</dt><dd class="anatomy__value">2</dd></div>
+            <div class="anatomy__row"><dt class="anatomy__key">Время</dt><dd class="anatomy__value">08.12.2026, 14:05:12</dd></div>
+            <div class="anatomy__row"><dt class="anatomy__key">Данные</dt><dd class="anatomy__value">Аня → Борис: 5 монет</dd></div>
+            <div class="anatomy__row"><dt class="anatomy__key">Nonce</dt><dd class="anatomy__value">3417</dd></div>
+            <div class="anatomy__row anatomy__row--accent"><dt class="anatomy__key">Хеш предыдущего</dt><dd class="anatomy__value anatomy__value--mono">000f3a…c41</dd></div>
+            <div class="anatomy__row anatomy__row--accent"><dt class="anatomy__key">Хеш блока</dt><dd class="anatomy__value anatomy__value--mono">0007bd…19e</dd></div>
+          </dl>
+          <figcaption class="anatomy__caption">Поля блока в учебной модели. Выделены поля, которые связывают блоки в цепочку.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="demo" aria-labelledby="demo-title">
+      <div class="o-container">
+        <header class="section__header">
+          <p class="section__eyebrow">Попробуйте сами</p>
+          <h2 class="section__title" id="demo-title">Интерактивная модель цепочки</h2>
+          <p class="section__lead">Измените текст в любом блоке — он и все блоки после него станут недействительными. Чтобы «починить» цепочку, придётся заново майнить каждый из них. Именно поэтому подделать историю в настоящем блокчейне так дорого.</p>
+        </header>
+        <div class="demo">
+          <div class="demo__toolbar">
+            <div class="demo__controls">
+              <div class="demo__control">
+                <label class="demo__label" for="difficulty">Сложность — нулей в начале хеша</label>
+                <select class="demo__select" id="difficulty">
+                  <option value="2">2 — быстро</option>
+                  <option value="3" selected>3 — средне</option>
+                  <option value="4">4 — долго</option>
+                </select>
+              </div>
+              <button class="button button--primary" type="button" id="add-block">Добавить блок</button>
+              <button class="button button--outline" type="button" id="reset-chain">Сбросить</button>
+            </div>
+            <p class="demo__status" id="chain-status" role="status">Подготовка цепочки…</p>
+          </div>
+          <div class="chain" id="chain"></div>
+          <noscript><p class="empty">Для работы модели включите JavaScript.</p></noscript>
+          <p class="demo__hint">Модель работает прямо в браузере: хеши считает встроенная функция SHA-256 (Web Crypto API), а цепочка сохраняется в localStorage и восстановится при следующем открытии страницы.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="consensus-title">
+      <div class="o-container">
+        <header class="section__header">
+          <p class="section__eyebrow">Как договориться</p>
+          <h2 class="section__title" id="consensus-title">Механизмы консенсуса</h2>
+          <p class="section__lead">В сети нет главного сервера, поэтому участники по единым правилам решают, кто добавит следующий блок. Два самых распространённых способа сравнены в таблице.</p>
+        </header>
+        <div class="table-wrap">
+          <table class="table">
+            <caption class="table__caption">Сравнение Proof of Work и Proof of Stake</caption>
+            <thead>
+              <tr>
+                <th class="table__th table__th--col" scope="col">Критерий</th>
+                <th class="table__th table__th--col" scope="col">Proof of Work</th>
+                <th class="table__th table__th--col" scope="col">Proof of Stake</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th class="table__th" scope="row">Кто создаёт блок</th>
+                <td class="table__td">Майнер, первым подобравший подходящий nonce</td>
+                <td class="table__td">Валидатор, которого сеть выбирает с учётом размера его залога</td>
+              </tr>
+              <tr>
+                <th class="table__th" scope="row">Чем подтверждается право</th>
+                <td class="table__td">Затраченной вычислительной работой</td>
+                <td class="table__td">Замороженными монетами — стейком</td>
+              </tr>
+              <tr>
+                <th class="table__th" scope="row">Энергопотребление</th>
+                <td class="table__td">Очень высокое</td>
+                <td class="table__td">Низкое</td>
+              </tr>
+              <tr>
+                <th class="table__th" scope="row">Защита от атак</th>
+                <td class="table__td">Атакующему нужно больше 50 % вычислительной мощности сети</td>
+                <td class="table__td">Атакующему нужна большая доля застейканных монет; нарушитель теряет часть залога</td>
+              </tr>
+              <tr>
+                <th class="table__th" scope="row">Примеры</th>
+                <td class="table__td">Bitcoin, Litecoin</td>
+                <td class="table__td">Ethereum (с 2022 года), Cardano</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="types-title">
+      <div class="o-container">
+        <header class="section__header">
+          <p class="section__eyebrow">Разновидности</p>
+          <h2 class="section__title" id="types-title">Типы блокчейнов</h2>
+        </header>
+        <div class="tabs" data-tabs>
+          <div class="tabs__list" role="tablist" aria-label="Типы блокчейнов">
+            <button class="tabs__tab tabs__tab--active" type="button" role="tab" id="tab-public" aria-controls="panel-public" aria-selected="true">Публичные</button>
+            <button class="tabs__tab" type="button" role="tab" id="tab-private" aria-controls="panel-private" aria-selected="false">Частные</button>
+            <button class="tabs__tab" type="button" role="tab" id="tab-consortium" aria-controls="panel-consortium" aria-selected="false">Консорциумные</button>
+          </div>
+          <div class="tabs__panel" role="tabpanel" id="panel-public" aria-labelledby="tab-public" tabindex="0">
+            <p>Открыты для всех: любой может читать данные, отправлять транзакции и участвовать в создании блоков. Безопасность обеспечивает консенсус большого числа независимых узлов.</p>
+            <p><strong>Примеры:</strong> Bitcoin, Ethereum.</p>
+            <p><strong>Плюсы и минусы:</strong> максимальная децентрализация и прозрачность, но ниже скорость и выше стоимость операций.</p>
+          </div>
+          <div class="tabs__panel" role="tabpanel" id="panel-private" aria-labelledby="tab-private" tabindex="0">
+            <p>Доступ к сети контролирует одна организация: она решает, кто может читать и записывать данные. Подходят для внутреннего учёта компании.</p>
+            <p><strong>Примеры:</strong> корпоративные сети на платформе Hyperledger Fabric.</p>
+            <p><strong>Плюсы и минусы:</strong> высокая скорость и конфиденциальность, но участникам приходится доверять владельцу сети.</p>
+          </div>
+          <div class="tabs__panel" role="tabpanel" id="panel-consortium" aria-labelledby="tab-consortium" tabindex="0">
+            <p>Сетью управляет группа организаций — например, несколько банков или логистических компаний. Блоки подтверждают заранее известные участники.</p>
+            <p><strong>Примеры:</strong> отраслевые платформы на Hyperledger Fabric и R3 Corda.</p>
+            <p><strong>Плюсы и минусы:</strong> баланс между скоростью и доверием — ни одна организация не контролирует сеть в одиночку.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="o-container">
+      <div class="footer__inner">
+        <div>
+          <a class="logo" href="index.html" aria-label="Блокчейн-технологии — на главную">
+            <svg class="logo__icon" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="11.5" width="11" height="11" rx="2.5"/><rect x="20.5" y="11.5" width="11" height="11" rx="2.5"/><path d="M13.5 17h7"/><path d="M8 5.5v6M26 22.5v6"/></svg>
+            <span class="logo__text">Блокчейн<span class="logo__accent">Тех</span></span>
+          </a>
+          <p class="footer__text">Учебный интернет-ресурс о технологии блокчейн: как устроены блоки и цепочки, где применяется технология и как она развивалась. Материалы носят ознакомительный характер и не являются финансовой рекомендацией.</p>
+        </div>
+        <nav aria-label="Разделы сайта">
+          <h2 class="footer__title">Разделы</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="index.html">Главная</a></li>
+            <li><a class="footer__link" href="basics.html">Основы</a></li>
+            <li><a class="footer__link" href="applications.html">Применение</a></li>
+            <li><a class="footer__link" href="history.html">История</a></li>
+            <li><a class="footer__link" href="glossary.html">Словарь</a></li>
+            <li><a class="footer__link" href="quiz.html">Тест</a></li>
+            <li><a class="footer__link" href="feedback.html">Обратная связь</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2 class="footer__title">Полезное</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="basics.html#demo">Модель цепочки блоков</a></li>
+            <li><a class="footer__link" href="glossary.html#hash-function">Что такое хеш-функция</a></li>
+            <li><a class="footer__link" href="feedback.html?topic=error">Сообщить об ошибке</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer__bottom">© 2026 Воропаев Э. А., ИКБО-21-25. Курсовая работа по дисциплине «Проектирование и разработка клиентских частей интернет-ресурсов», РТУ МИРЭА.</p>
+    </div>
+  </footer>
+
+  <button class="scroll-top" type="button" aria-label="Наверх">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+</body>
+</html>

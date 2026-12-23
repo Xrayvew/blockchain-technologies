@@ -1,0 +1,78 @@
+/* SETTINGS: CSS-переменные (custom properties) */
+
+:root {
+  /* Шрифты: системные, чтобы не загружать файлы шрифтов из сети */
+  --font-base: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+
+  /* Размеры текста; clamp() плавно меняет размер заголовков под ширину экрана */
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --fs-3xl: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+
+  /* Шкала отступов */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  --radius-sm: 6px;
+  --radius: 12px;
+  --radius-lg: 20px;
+
+  --container: 1160px;
+  --header-h: 64px;
+  --transition: 0.2s ease;
+}
+
+/* Светлая тема (по умолчанию) */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #f5f6fb;
+  --color-surface: #ffffff;
+  --color-surface-2: #eef0f8;
+  --color-text: #1a1d2b;
+  --color-muted: #555d76;
+  --color-border: #dfe2ee;
+  --color-primary: #4f46e5;
+  --color-primary-hover: #4338ca;
+  --color-on-primary: #ffffff;
+  --color-accent: #0f766e;
+  --color-success: #15803d;
+  --color-success-bg: #e3f8ea;
+  --color-danger: #b91c1c;
+  --color-danger-bg: #fdeaea;
+  --color-star: #d97706;
+  --shadow: 0 6px 24px rgb(30 35 80 / 0.08);
+  --hero-gradient: linear-gradient(135deg, #eceeff 0%, #e4f8f5 100%);
+}
+
+/* Тёмная тема: включается атрибутом data-theme="dark" у <html> */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #0e1120;
+  --color-surface: #171b2e;
+  --color-surface-2: #1f2440;
+  --color-text: #e7e9f4;
+  --color-muted: #a3a9c2;
+  --color-border: #2e3455;
+  --color-primary: #8b93ff;
+  --color-primary-hover: #a8aeff;
+  --color-on-primary: #0e1120;
+  --color-accent: #2dd4bf;
+  --color-success: #4ade80;
+  --color-success-bg: rgb(34 197 94 / 0.14);
+  --color-danger: #f87171;
+  --color-danger-bg: rgb(248 113 113 / 0.14);
+  --color-star: #fbbf24;
+  --shadow: 0 6px 24px rgb(0 0 0 / 0.35);
+  --hero-gradient: linear-gradient(135deg, #171b36 0%, #0f2828 100%);
+}

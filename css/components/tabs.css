@@ -1,0 +1,41 @@
+/* COMPONENTS: вкладки (tabs) */
+
+.tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tabs__tab {
+  margin-bottom: -1px;
+  padding: 0.65rem 1rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.tabs__tab:hover {
+  color: var(--color-text);
+}
+
+.tabs__tab--active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}
+
+.tabs__panel {
+  max-width: 70ch;
+  padding-top: var(--space-5);
+}
+
+.tabs__panel > * + * {
+  margin-top: var(--space-3);
+}
+
+.tabs__panel[hidden] {
+  display: none;
+}

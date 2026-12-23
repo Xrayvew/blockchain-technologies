@@ -1,0 +1,182 @@
+/* COMPONENTS: интерактивная модель цепочки (блоки demo и chain) */
+
+.demo {
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.demo__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.demo__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.demo__control {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.demo__label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.demo__select {
+  min-height: 44px;
+  padding: 0.4rem 0.75rem;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.demo__status {
+  font-weight: 700;
+}
+
+.demo__status--ok {
+  color: var(--color-success);
+}
+
+.demo__status--error {
+  color: var(--color-danger);
+}
+
+.demo__hint {
+  margin-top: var(--space-5);
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+}
+
+/* Сама цепочка */
+.chain {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: var(--space-5);
+}
+
+.chain__block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background-color: var(--color-success-bg);
+  border: 2px solid var(--color-success);
+  border-radius: var(--radius);
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.chain__block--invalid {
+  background-color: var(--color-danger-bg);
+  border-color: var(--color-danger);
+}
+
+.chain__block--mining {
+  border-style: dashed;
+  border-color: var(--color-primary);
+}
+
+.chain__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.chain__title {
+  font-size: var(--fs-lg);
+}
+
+.chain__badge {
+  padding: 0.15rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-surface);
+  background-color: var(--color-success);
+  border-radius: 999px;
+}
+
+.chain__block--invalid .chain__badge {
+  background-color: var(--color-danger);
+}
+
+.chain__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.chain__label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.chain__input {
+  width: 100%;
+  min-height: 72px;
+  padding: 0.5rem 0.65rem;
+  resize: vertical;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.chain__input:focus {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 25%, transparent);
+}
+
+.chain__hash {
+  padding: 0.4rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  background-color: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+/* Нули в начале хеша, которые требует сложность */
+.chain__zeros {
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.chain__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+}
+
+.chain__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+
+.chain__info {
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+}

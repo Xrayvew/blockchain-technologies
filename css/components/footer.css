@@ -1,0 +1,86 @@
+/* COMPONENTS: подвал сайта (footer) и кнопка «Наверх» (scroll-top) */
+
+.footer {
+  padding-block: var(--space-6) var(--space-5);
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+.footer__inner {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 900px) {
+  .footer__inner {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
+
+.footer__text {
+  max-width: 46ch;
+  margin-top: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+}
+
+.footer__title {
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-base);
+}
+
+.footer__list {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.footer__link {
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+.footer__link:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.footer__bottom {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+  border-top: 1px solid var(--color-border);
+}
+
+.scroll-top {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  visibility: hidden;
+  color: var(--color-on-primary);
+  background-color: var(--color-primary);
+  border: none;
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+}
+
+.scroll-top svg {
+  width: 22px;
+  height: 22px;
+}
+
+.scroll-top--visible {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}

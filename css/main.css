@@ -1,0 +1,42 @@
+/*
+ * Главный файл стилей. Слои подключаются по методологии ITCSS —
+ * от самых общих правил к самым конкретным:
+ * settings → generic → elements → objects → components → utilities.
+ * Слой tools (миксины препроцессора) не нужен: проект на чистом CSS.
+ */
+
+/* 1. Settings — переменные: цвета светлой и тёмной темы, шрифты, отступы */
+@import url("settings/variables.css");
+
+/* 2. Generic — сброс стилей браузера */
+@import url("generic/reset.css");
+
+/* 3. Elements — оформление HTML-тегов без классов */
+@import url("elements/base.css");
+
+/* 4. Objects — каркас страницы: контейнер и сетки (префикс o-) */
+@import url("objects/layout.css");
+
+/* 5. Components — БЭМ-блоки интерфейса */
+@import url("components/header.css");
+@import url("components/button.css");
+@import url("components/hero.css");
+@import url("components/section.css");
+@import url("components/card.css");
+@import url("components/stats.css");
+@import url("components/fact.css");
+@import url("components/steps.css");
+@import url("components/anatomy.css");
+@import url("components/chain.css");
+@import url("components/table.css");
+@import url("components/tabs.css");
+@import url("components/filter.css");
+@import url("components/timeline.css");
+@import url("components/glossary.css");
+@import url("components/quiz.css");
+@import url("components/form.css");
+@import url("components/faq.css");
+@import url("components/footer.css");
+
+/* 6. Utilities — вспомогательные классы с высшим приоритетом (префикс u-) */
+@import url("utilities/utilities.css");

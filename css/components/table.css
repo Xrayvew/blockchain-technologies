@@ -1,0 +1,41 @@
+/* COMPONENTS: таблица сравнения; на узких экранах прокручивается по горизонтали */
+
+.table-wrap {
+  overflow-x: auto;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+}
+
+.table__caption {
+  padding: var(--space-4) var(--space-4) var(--space-2);
+  font-weight: 700;
+  text-align: left;
+}
+
+.table__th,
+.table__td {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid var(--color-border);
+}
+
+.table__th {
+  font-weight: 700;
+}
+
+.table__th--col {
+  color: var(--color-primary);
+  background-color: var(--color-surface-2);
+}
+
+.table__td {
+  color: var(--color-muted);
+}
